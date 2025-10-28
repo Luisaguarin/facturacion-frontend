@@ -1,17 +1,69 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Registrar Producto</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Listado de productos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
 
-  <app-explore-container name="Listado de productos"></app-explore-container>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Formulario de Producto</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="form" (ngSubmit)="guardarProducto()" novalidate>
+        <ion-list>
+
+          <ion-item>
+            <ion-label position="floating" color="primary">Código</ion-label>
+            <ion-input formControlName="codigo"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="form.get('codigo').touched && form.get('codigo').hasError('required')">
+            <p>El código es requerido</p>
+          </ion-text>
+
+          <ion-item>
+            <ion-label position="floating" color="primary">Descripción</ion-label>
+            <ion-input formControlName="descripcion"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating" color="primary">Valor Unitario</ion-label>
+            <ion-input type="number" formControlName="valor_unitario"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating" color="primary">Unidad de Medida</ion-label>
+            <ion-select placeholder="Seleccione" formControlName="unidad_medida">
+              <ion-select-option value="GRS">Gramos</ion-select-option>
+              <ion-select-option value="LTS">Litros</ion-select-option>
+              <ion-select-option value="MLS">Mililitros</ion-select-option>
+              <ion-select-option value="UND">Unidad</ion-select-option>
+              <ion-select-option value="PQT">Paquete</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating" color="primary">Cantidad en Stock</ion-label>
+            <ion-input type="number" formControlName="cantidad_stock"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating" color="primary">Categoría</ion-label>
+            <ion-select placeholder="Seleccione" formControlName="categoria">
+              <ion-select-option value="1">Velas regalos</ion-select-option>
+              <ion-select-option value="2">velas recordatorio</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+        </ion-list>
+
+        <ion-button expand="block" color="success" type="submit" [disabled]="form.invalid">
+          Guardar Producto
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>

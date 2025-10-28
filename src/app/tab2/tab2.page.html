@@ -1,17 +1,73 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Gestión de Clientes</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Registrar Cliente</ion-card-title>
+    </ion-card-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <ion-card-content>
+      <form [formGroup]="form" (ngSubmit)="guardarCliente()" novalidate>
+        <ion-list>
+          <ion-item>
+            <ion-label position="floating">Documento Identidad</ion-label>
+            <ion-input formControlName="documento_identidad"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Nombre Completo</ion-label>
+            <ion-input formControlName="nombre_completo"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Dirección</ion-label>
+            <ion-input formControlName="direccion"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Teléfono</ion-label>
+            <ion-input formControlName="telefono"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Correo Electrónico</ion-label>
+            <ion-input formControlName="email" type="email"></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <ion-button expand="block" type="submit" [disabled]="form.invalid">
+          Guardar Cliente
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Lista de Clientes Registrados</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list *ngIf="clientes.length > 0; else noClientes">
+        <ion-item *ngFor="let cliente of clientes">
+          <ion-label>
+            <h2>{{ cliente.nombre_completo }}</h2>
+            <p>
+              <strong>Documento:</strong> {{ cliente.documento_identidad }}<br>
+              <strong>Dirección:</strong> {{ cliente.direccion }}<br>
+              <strong>Teléfono:</strong> {{ cliente.telefono }}<br>
+              <strong>Email:</strong> {{ cliente.email }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ng-template #noClientes>
+        <p>No hay clientes registrados.</p>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
